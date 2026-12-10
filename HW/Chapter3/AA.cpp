@@ -3,10 +3,13 @@
 #include<vector>
 using namespace std;
 
-// 单调双端队列（仅包含求区间最小）
+// 单调双端队列
 
 int main()
 {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
     int n;
     int k;
     cin>>n>>k;
@@ -26,6 +29,21 @@ int main()
         if(i>=k-1)min.push_back(nums[min_dq.back()]);
     }
 
-    for(int i=0;i<min.size();i++)
-        cout<<min[i]<<" ";
+    vector<int>max;
+    deque<int>max_dq;
+    for(int i=0;i<n;i++){
+        while(!max_dq.empty()&&max_dq.back()<=i-k)max_dq.pop_back();
+        while(!max_dq.empty()&&nums[max_dq.front()]<=nums[i])max_dq.pop_front();
+        max_dq.push_front(i);
+
+        if(i>=k-1)max.push_back(nums[max_dq.back()]);
+    }
+
+    for(int mn:min)
+        cout<<mn<<" ";
+    cout<<"\n";
+
+    for(int mx: max){
+        cout<<mx<<" ";
+    }
 }
