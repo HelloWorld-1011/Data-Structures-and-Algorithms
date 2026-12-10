@@ -19,7 +19,6 @@ void dfs(int d1,int d2){// d1: 当前节点在原树中深度 d2: 当前节点�
 
         dfs(d1+1,d2+child_cnt);
     }
-
     if(idx<(int)s.size()&&s[idx]=='u')idx++;// 当前节点处理完毕，返回父节点
 }
 
